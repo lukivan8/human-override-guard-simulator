@@ -1,1 +1,1 @@
-"""Evaluation and reporting modules."""
+"""Модули оценки и отчётности."""

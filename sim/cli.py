@@ -1,4 +1,4 @@
-"""CLI entry point for Human Override Guard simulator."""
+"""Точка входа CLI для симулятора Human Override Guard."""
 
 from __future__ import annotations
 

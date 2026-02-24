@@ -21,10 +21,10 @@ def _decision(event_id: str, ts: str, allow: bool) -> DecisionRecord:
 def test_metrics_basic_counts() -> None:
     windows = [TakeoverWindow(chat_id="chat-1", start_ts=parse_rfc3339("2026-01-10T10:00:05Z"), end_ts=None)]
     decisions = [
-        _decision("e1", "2026-01-10T10:00:01Z", True),   # TN
-        _decision("e2", "2026-01-10T10:00:06Z", False),  # TP
-        _decision("e3", "2026-01-10T10:00:07Z", True),   # FN
-        _decision("e4", "2026-01-10T10:00:02Z", False),  # FP
+        _decision("e1", "2026-01-10T10:00:01Z", True),   # Истинно отрицательный
+        _decision("e2", "2026-01-10T10:00:06Z", False),  # Истинно положительный
+        _decision("e3", "2026-01-10T10:00:07Z", True),   # Ложно отрицательный
+        _decision("e4", "2026-01-10T10:00:02Z", False),  # Ложно положительный
     ]
 
     m = compute_scenario_metrics("s", decisions, windows)

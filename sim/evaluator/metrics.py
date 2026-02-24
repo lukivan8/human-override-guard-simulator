@@ -1,4 +1,4 @@
-"""Metric calculations for guard evaluation."""
+"""Расчёт метрик для оценки guard-решения."""
 
 from __future__ import annotations
 

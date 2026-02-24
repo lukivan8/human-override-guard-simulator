@@ -1,6 +1,6 @@
-"""Replay mode transforms for events.
+"""Преобразования режимов воспроизведения для событий.
 
-v0 keeps only `normal` mode to minimize junior onboarding complexity.
+В v0 оставлен только режим `normal`, чтобы снизить порог входа для джунов.
 """
 
 from __future__ import annotations

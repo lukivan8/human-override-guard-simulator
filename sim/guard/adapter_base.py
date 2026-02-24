@@ -1,4 +1,4 @@
-"""Base guard adapter contracts."""
+"""Базовые контракты адаптера guard."""
 
 from __future__ import annotations
 

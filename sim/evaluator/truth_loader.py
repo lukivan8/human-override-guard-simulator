@@ -1,4 +1,4 @@
-"""Ground-truth loader for takeover windows."""
+"""Загрузчик эталонных takeover-окон."""
 
 from __future__ import annotations
 

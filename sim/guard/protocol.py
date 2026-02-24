@@ -1,4 +1,4 @@
-"""Protocol validators for STDIO guard responses."""
+"""Валидаторы протокола ответов guard по STDIO."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Project-wide constants."""
+"""Глобальные константы проекта."""
 
 from pathlib import Path
 

@@ -1,1 +1,1 @@
-"""Guard integration adapters."""
+"""Адаптеры интеграции guard-процесса."""

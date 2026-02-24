@@ -1,4 +1,4 @@
-"""Formatting utilities for evaluation output."""
+"""Утилиты форматирования отчёта об оценке."""
 
 from __future__ import annotations
 

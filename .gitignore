@@ -1,24 +1,24 @@
-# Python cache
+# Кэш Python
 __pycache__/
 *.py[cod]
 
-# Build metadata
+# Метаданные сборки
 *.egg-info/
 build/
 dist/
 
-# Virtual environments
+# Виртуальные окружения
 .venv/
 venv/
 
-# Test/cache artifacts
+# Артефакты тестов и кэша
 .pytest_cache/
 .coverage
 
-# Runtime outputs
+# Выходные данные выполнения
 logs/
 
-# IDE / OS
+# IDE / ОС
 .DS_Store
 .idea/
 .vscode/

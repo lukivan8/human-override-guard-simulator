@@ -1,4 +1,4 @@
-"""STDIO adapter for language-agnostic student guard processes."""
+"""STDIO-адаптер для студенческих guard-процессов на любом языке."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from sim.guard.protocol import parse_can_ai_reply, parse_ok_response
 
 
 class StdioGuardAdapter(GuardAdapter):
-    """JSONL-over-STDIO adapter with fail-closed behavior on errors."""
+    """Адаптер JSONL поверх STDIO с безопасной политикой fail-closed при ошибках."""
 
     def __init__(self, command: str, timeout_ms: int = DEFAULT_TIMEOUT_MS) -> None:
         self.command = command
@@ -59,7 +59,7 @@ class StdioGuardAdapter(GuardAdapter):
         if self._process.poll() is not None or self._process.stdin is None:
             return None
 
-        # Drop stale late responses from previously timed-out commands.
+        # Удаляем устаревшие поздние ответы от ранее истекших по таймауту команд.
         self._drain_stdout()
 
         encoded = json.dumps(payload, ensure_ascii=True)

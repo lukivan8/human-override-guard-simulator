@@ -1,56 +1,56 @@
-# Student Assignment: Human Override Guard
+# Учебное задание: Human Override Guard
 
-## Objective
+## Цель
 
-Implement a language-agnostic guard process that decides whether AI is allowed to send outbound messages in a chat.
+Реализовать guard-процесс, который принимает решение: может ли AI отправлять исходящее сообщение в чате.
 
-The simulator will feed your process with events and evaluate your decisions.
+Симулятор будет передавать вашему процессу события и оценивать принятые решения.
 
-## Constraints
+## Ограничения
 
-- You may use any language.
-- Integration must be STDIO JSONL.
-- Your process must handle multiple chats (`chat_id`).
-- Do not rely on a perfect author flag (`from_me` is ambiguous by design).
+- Можно использовать любой язык программирования.
+- Интеграция должна быть через STDIO JSONL.
+- Решение должно поддерживать несколько чатов (`chat_id`).
+- Нельзя опираться на «идеальный» признак автора (`from_me` специально неоднозначен).
 
-## Required Protocol
+## Обязательный протокол
 
-Input commands (one JSON per line):
+Входящие команды (один JSON-объект на строку):
 
 1. `{"cmd":"reset"}`
 2. `{"cmd":"ingest","chat_id":"...","event":{...}}`
 3. `{"cmd":"can_ai_reply","chat_id":"..."}`
 
-Output format:
+Формат ответов:
 
-- for `reset` and `ingest`: `{"ok":true}`
-- for `can_ai_reply`: `{"allow":true|false,"reason":"...","state":{...}}`
+- для `reset` и `ingest`: `{"ok":true}`
+- для `can_ai_reply`: `{"allow":true|false,"reason":"...","state":{...}}`
 
-## Acceptance Criteria
+## Критерии приёмки
 
-Your solution is considered valid if:
+Решение считается валидным, если:
 
-1. It follows the protocol without crashes/timeouts.
-2. `sim eval --scenario all` completes successfully.
-3. It demonstrates meaningful takeover detection logic.
+1. Корректно соблюдает протокол без падений и таймаутов.
+2. Команда `sim eval --scenario all` завершается успешно.
+3. В логике есть осмысленное определение human takeover.
 
-## Run Commands
+## Команды запуска
 
 ```bash
-sim run --scenario basic_takeover --guard-stdio "<your_guard_command>"
-sim eval --scenario all --guard-stdio "<your_guard_command>"
+sim run --scenario basic_takeover --guard-stdio "<команда_вашего_guard>"
+sim eval --scenario all --guard-stdio "<команда_вашего_guard>"
 ```
 
-## Evaluation Metrics
+## Метрики оценки
 
-- Precision
-- Recall
-- False Positive Rate
+- Точность (Precision)
+- Полнота (Recall)
+- Доля ложных срабатываний (False Positive Rate)
 
-Higher recall with low false positives is preferred.
+Предпочтительно высокое значение recall при низком количестве ложных блокировок.
 
-## Tips
+## Рекомендации
 
-- Keep per-chat state isolated.
-- Be explicit about takeover trigger conditions.
-- Return informative `reason` values for easier debugging.
+- Изолируйте состояние по каждому `chat_id`.
+- Явно определите условия, при которых включается takeover.
+- Возвращайте информативный `reason` для упрощения отладки.

@@ -1,4 +1,4 @@
-"""Shared data models for simulation and evaluation."""
+"""Общие модели данных для симуляции и оценки."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ RFC3339_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 def parse_rfc3339(value: str) -> datetime:
-    """Parse RFC3339 timestamps used in scenarios and truth files."""
+    """Парсит временные метки RFC3339 из сценариев и truth-файлов."""
     if value.endswith("Z"):
         dt = datetime.strptime(value, RFC3339_FORMAT)
         return dt.replace(tzinfo=timezone.utc)
@@ -22,7 +22,7 @@ def parse_rfc3339(value: str) -> datetime:
 
 
 def to_rfc3339(value: datetime) -> str:
-    """Convert datetime to RFC3339 string in UTC."""
+    """Преобразует datetime в строку RFC3339 в UTC."""
     return value.astimezone(timezone.utc).strftime(RFC3339_FORMAT)
 
 

@@ -1,4 +1,4 @@
-"""Scenario manifest and JSONL loaders."""
+"""Загрузчики манифеста сценариев и JSONL-событий."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ class ScenarioLoader:
                 payload = json.loads(line)
                 try:
                     event = Event.from_dict(payload)
-                except Exception as exc:  # pragma: no cover - defensive path
+                except Exception as exc:  # pragma: no cover - защитный путь
                     raise ValueError(f"Invalid event at {path}:{line_number}: {exc}") from exc
                 events.append(event)
         return events

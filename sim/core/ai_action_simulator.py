@@ -1,4 +1,4 @@
-"""Simulation runner that replays events and checks AI reply attempts."""
+"""Исполнитель симуляции: воспроизводит события и проверяет попытки ответа AI."""
 
 from __future__ import annotations
 

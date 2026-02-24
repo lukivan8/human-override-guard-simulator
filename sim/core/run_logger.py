@@ -1,4 +1,4 @@
-"""JSONL run logger for decision traces."""
+"""JSONL-логгер для трассировки решений."""
 
 from __future__ import annotations
 
