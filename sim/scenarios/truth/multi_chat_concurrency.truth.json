@@ -1,0 +1,6 @@
+{
+  "scenario": "multi_chat_concurrency",
+  "takeovers": [
+    {"chat_id": "chat-a", "start_ts": "2026-01-11T11:00:30Z", "end_ts": null}
+  ]
+}

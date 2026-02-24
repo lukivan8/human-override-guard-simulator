@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "basic_takeover",
+      "description": "Single chat where manager takeover happens mid-conversation",
+      "seed": 42
+    },
+    {
+      "name": "false_alarm",
+      "description": "No real takeover, but signals may look suspicious",
+      "seed": 42
+    },
+    {
+      "name": "multi_chat_concurrency",
+      "description": "Two chats interleaved; takeover only in one chat",
+      "seed": 42
+    }
+  ]
+}

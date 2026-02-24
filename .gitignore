@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build metadata
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Test/cache artifacts
+.pytest_cache/
+.coverage
+
+# Runtime outputs
+logs/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/

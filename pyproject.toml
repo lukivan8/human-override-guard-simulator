@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "human-override-sim"
+version = "0.1.0"
+description = "Simulation environment for Human Override Guard in chats"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "wajs-suit" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.0"]
+
+[project.scripts]
+sim = "sim.cli:main"
+
+[tool.setuptools]
+packages = ["sim", "sim.core", "sim.guard", "sim.evaluator", "sim.scenarios"]
+
+[tool.setuptools.package-data]
+"sim.scenarios" = ["manifest.json", "events/*.jsonl", "truth/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
